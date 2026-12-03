@@ -9,7 +9,10 @@ Companion Android app that reacts to it:
 **[Try the live demo](https://sharmadhiraj.github.io/app-under-maintenance-control-panel/)**
 (mock data, nothing is sent anywhere)
 
-<img src="docs/demo.gif" width="640" alt="Toggling maintenance and editing the message with a live phone preview">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.gif">
+  <img src="docs/demo-light.gif" width="640" alt="Toggling maintenance and editing the message with a live phone preview">
+</picture>
 
 ## Features
 
