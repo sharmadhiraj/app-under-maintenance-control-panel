@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": true,
+    "is_under_maintenance": {
+      ".write": "auth != null && auth.token.email == 'you@example.com'",
+      ".validate": "newData.isBoolean()"
+    },
+    "under_maintenance_message": {
+      ".write": "auth != null && auth.token.email == 'you@example.com'",
+      ".validate": "newData.isString() && newData.val().length <= 500"
+    }
+  }
+}
