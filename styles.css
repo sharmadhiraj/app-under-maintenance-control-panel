@@ -174,3 +174,5 @@ dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 dialog h2 { margin-bottom: 4px; }
 
 .phone-dialog { display: grid; }
+
+.card > label:first-child { margin-top: 0; }
