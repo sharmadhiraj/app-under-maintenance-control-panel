@@ -1,53 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>App Under Maintenance Control Panel</title>
-
-    <link href="favicon.ico" rel="icon" type="image/x-icon"/>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    <link href="styles.css" rel="stylesheet"/>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Control panel to switch an app under maintenance in real time with Firebase.">
+  <title>App Under Maintenance Control Panel</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<p id="demo-banner" class="banner" hidden>
+  Demo mode: changes stay in this browser. Connect Firebase to control a real app.
+</p>
 
-<main class="container" role="main">
-    <div class="row mt-4">
-        <div class="col-lg-6 offset-lg-3">
-            <div class="card">
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col">
-                            <label>Set Under Maintenance Status</label>
-                        </div>
-                        <div class="col">
-                            <div class="custom-control custom-switch">
-                                <input class="custom-control-input" disabled id="is_under_maintenance"
-                                       onclick="updateUnderMaintenanceStatus(this)"
-                                       type="checkbox">
-                                <label class="custom-control-label" for="is_under_maintenance"></label>
-                            </div>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="form-group">
-                        <label for="under_maintenance_message">Under Maintenance Message:</label>
-                        <textarea class="form-control" id="under_maintenance_message" rows="4"></textarea>
-                    </div>
-                    <button class="btn btn-primary btn-block" disabled id="btn_update"
-                            onclick="updateUnderMaintenanceMessage()"
-                            type="button">Update
-                        Message
-                    </button>
-                </div>
-            </div>
+<main>
+  <h1>Maintenance control</h1>
+
+  <section id="login-view" class="card" hidden>
+    <h2>Sign in</h2>
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert" hidden>Wrong email or password.</p>
+      <button type="submit" class="primary">Sign in</button>
+    </form>
+  </section>
+
+  <div id="panel-view" class="layout" hidden>
+    <div class="stack">
+      <section id="status-card" class="card status" data-on="false">
+        <div>
+          <h2 id="status-title">Loading...</h2>
+          <p id="status-text" class="muted">Checking the current status.</p>
         </div>
+        <label class="switch" aria-label="Under maintenance">
+          <input id="status-toggle" type="checkbox" role="switch" disabled>
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <form id="message-form" class="card">
+        <label for="message">Message users will see</label>
+        <textarea id="message" rows="4" maxlength="500" placeholder="e.g. We are upgrading. Back at 5 PM."></textarea>
+        <div class="chips" aria-label="Message templates">
+          <button type="button" class="chip" data-text="We are upgrading our servers. We will be back soon.">Upgrade</button>
+          <button type="button" class="chip" data-text="Scheduled maintenance. We will be back in about an hour.">Scheduled</button>
+          <button type="button" class="chip" data-text="We are fixing an issue. Please try again later.">Issue</button>
+        </div>
+        <div class="row">
+          <span id="char-count" class="muted">0 / 500</span>
+          <button id="save" type="submit" class="primary" disabled>Save message</button>
+        </div>
+      </form>
+
+      <footer class="card-header">
+        <span id="user-email" class="muted"></span>
+        <button id="sign-out" type="button" class="link">Sign out</button>
+      </footer>
     </div>
+
+    <aside class="phone-wrap" aria-label="Preview of the app">
+      <div class="phone">
+        <p class="phone-home">All systems normal</p>
+        <div class="phone-dialog">
+          <strong>Under maintenance</strong>
+          <p id="phone-message"></p>
+          <span class="phone-button">Close app</span>
+        </div>
+      </div>
+      <p id="preview-note" class="muted">Preview of what users see</p>
+    </aside>
+  </div>
 </main>
 
+<dialog id="confirm">
+  <form method="dialog">
+    <h2>Turn on maintenance?</h2>
+    <p class="muted">Everyone using the app will be blocked right away.</p>
+    <div class="row">
+      <button value="cancel" class="secondary">Cancel</button>
+      <button value="confirm" class="primary danger">Turn on</button>
+    </div>
+  </form>
+</dialog>
+
+<p id="toast" class="toast" role="status" hidden></p>
+
+<script type="module" src="main.js"></script>
 </body>
-<script src="https://www.gstatic.com/firebasejs/5.11.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/3.1.0/firebase-database.js"></script>
-<script src="config.js"></script>
-<script src="main.js"></script>
 </html>

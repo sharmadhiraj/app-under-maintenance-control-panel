@@ -1,12 +1,6 @@
-// config-example.js
-
-const projectID = "your_project_id";
-const apiKey = "your_web_api_key";
-
-/*
-1. Open Firebase Console → Project Settings
-2. Project ID → under “Your project”
-3. Web API Key → under “Your apps” (create a Web app if needed)
-4. Replace the above placeholders
-5. Rename file: config-example.js → config.js
-*/
+export default {
+  apiKey: "your_web_api_key",
+  projectId: "your_project_id",
+  // Only needed if your database is not https://<projectId>-default-rtdb.firebaseio.com
+  // databaseURL: "https://your_project_id-default-rtdb.<region>.firebasedatabase.app",
+};
